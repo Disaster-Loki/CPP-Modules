@@ -31,6 +31,7 @@ public:
     const std::string &getName() const;
     int getGrade() const;
 
+    void checkGrade();
     void incrementGrade();
     void decrementGrade();
 

@@ -13,10 +13,7 @@
 #include "Bureaucrat.hpp"
 
 Bureaucrat::Bureaucrat(const std::string &name, int grade) : name(name), grade(grade) {
-    if (grade < 1)
-        throw GradeTooHighException();
-    if (grade > 150)
-        throw GradeTooLowException();
+    checkGrade();
     std::cout << this->name << " Bureaucrat constructor called" << std::endl;
 }
 
@@ -38,6 +35,14 @@ Bureaucrat::~Bureaucrat() {
 
 const std::string &Bureaucrat::getName() const { return this->name; }
 int Bureaucrat::getGrade() const { return this->grade; }
+
+void Bureaucrat::checkGrade()
+{
+    if (grade < 1)
+        throw GradeTooHighException();
+    if (grade > 150)
+        throw GradeTooLowException();
+}
 
 void Bureaucrat::incrementGrade() {
     if (grade - 1 < 1)
