@@ -15,6 +15,7 @@
 
 int main() 
 {
+    // ----------- TESTING BUREAUCRAT CLASS -----------
     std::cout << "\n----- Testing Constructor with Invalid Grades -----" << std::endl;
     try 
     {
@@ -67,16 +68,6 @@ int main()
         std::cout << e.what() << std::endl;
     }
 
-    std::cout << "\n----- Testing Copy Constructor & Assignment Operator -----" << std::endl;
-    Bureaucrat f("Frank", 50);
-    Bureaucrat g(f);
-    std::cout << "Copied Bureaucrat: " << g << std::endl;
-
-    Bureaucrat h("Henry", 100);
-    std::cout << "Before assignment: " << h << std::endl;
-    h = g;
-    std::cout << "After assignment: " << h << std::endl;
-
     // ----------- TESTING FORM CLASS -----------
     std::cout << "\n----- Testing Form Creation -----" << std::endl;
     try 
@@ -107,39 +98,6 @@ int main()
     catch (std::exception &e) 
     {
         std::cout << e.what() << std::endl;
-    }
-
-    std::cout << "\n----- Testing Form Signing -----" << std::endl;
-    Bureaucrat boss("Boss", 10);
-    Form contract("Employment Contract", 20, 5);
-
-    std::cout << boss << std::endl;
-    std::cout << contract << std::endl;
-
-    try 
-    {
-        contract.beSigned(boss);
-        std::cout << "After signing: " << contract << std::endl;
-    } 
-    catch (std::exception &e) 
-    {
-        std::cout << boss.getName() << " couldn't sign " << contract.getName() << " because " << e.what() << std::endl;
-    }
-
-    Bureaucrat intern("Intern", 100);
-    Form nda("NDA", 50, 30);
-
-    std::cout << intern << std::endl;
-    std::cout << nda << std::endl;
-
-    try 
-    {
-        nda.beSigned(intern);
-        std::cout << "After signing: " << nda << std::endl;
-    } 
-    catch (std::exception &e) 
-    {
-        std::cout << intern.getName() << " couldn't sign " << nda.getName() << " because " << e.what() << std::endl;
     }
 
     std::cout << "\n----- Testing Bureaucrat's signForm() -----" << std::endl;

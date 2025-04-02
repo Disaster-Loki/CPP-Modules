@@ -17,7 +17,7 @@
 #include <stdexcept>
 #include "Form.hpp"
 
-class From;
+class Form; 
 class Bureaucrat
 {
 private:

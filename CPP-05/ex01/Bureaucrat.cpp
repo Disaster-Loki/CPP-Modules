@@ -57,11 +57,11 @@ void Bureaucrat::decrementGrade() {
 }
 
 const char *Bureaucrat::GradeTooHighException::what() const throw() {
-    return "Error: Grade Too High";
+    return "B-Error: Grade Too High";
 }
 
 const char *Bureaucrat::GradeTooLowException::what() const throw() {
-    return "Error: Grade Too Low";
+    return "B-Error: Grade Too Low";
 }
 
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &bureaucrat) {
@@ -77,7 +77,7 @@ void Bureaucrat::signForm(Form &form) {
     }
     catch (const std::exception &e)
     {
-        std::cout << this->name << " couldn’t sign " << form.getName()
+        std::cout << this->name << " couldn't sign " << form.getName()
                   << " because " << e.what() << std::endl;
     }
 }
