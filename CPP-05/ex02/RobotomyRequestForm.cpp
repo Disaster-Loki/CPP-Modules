@@ -18,11 +18,29 @@ RobotomyRequestForm::RobotomyRequestForm(const std::string &target)
     : AForm("RobotomyRequestForm", 72, 45), target(target)
 {
     std::srand(std::time(0));
+    std::cout << "RobotomyRequestForm construtor called" << std::endl;
 }
 
 RobotomyRequestForm::~RobotomyRequestForm()
 {
     std::cout << "RobotomyRequestForm destructor called" << std::endl;
+}
+
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &copy)
+: AForm(copy)
+{
+    *this = copy;
+    std::cout << "ShrubberyCreationForm copy constructor called" << std::endl;
+}
+
+RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &copy)
+{
+    if (this != &copy)
+    {
+        this->target = copy.target;
+        std::cout << "RobotomyRequestForm copy assignment operator called" << std::endl;
+    }
+    return (*this);
 }
 
 void RobotomyRequestForm::execute(Bureaucrat const &executor) const

@@ -32,11 +32,13 @@ class AForm
         virtual ~AForm();
         AForm(const AForm &copy);
         AForm &operator=(const AForm &copy);
+
         void beSigned(const Bureaucrat &Bureaucrat);
         std::string getName() const;
         bool isSigned() const;
         int getSignGrade() const;
         int getExecuteGrade() const;
+        void checkGradeAForm();
         virtual void execute(Bureaucrat const &executor) const = 0;
         
         class GradeTooHighException : public std::exception {

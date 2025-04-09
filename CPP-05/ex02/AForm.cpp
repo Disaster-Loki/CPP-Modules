@@ -15,6 +15,7 @@
 AForm::AForm(const std::string &name, int sign_grade, int execute_grade) 
     : name(name), is_signed(false), sign_grade(sign_grade), execute_grade(execute_grade)
 {
+    checkGradeAForm();
     std::cout << "AForm constructor called" << std::endl;
 }
 
@@ -27,7 +28,7 @@ AForm::AForm(const AForm &copy)
 AForm &AForm::operator=(const AForm &copy) {
     if (this != &copy) {
         this->is_signed = copy.is_signed;
-        std::cout << this->name << " AForm copy assignment operator called" << std::endl;
+        std::cout << this->name << " AForm copy assign_gradement operator called" << std::endl;
     }
     return *this;
 }
@@ -48,6 +49,13 @@ void AForm::beSigned(const Bureaucrat &bureaucrat) {
     this->is_signed = true;
 }
 
+void AForm::checkGradeAForm(){
+    if (this->sign_grade < 1 || this->execute_grade < 1)
+        throw GradeTooHighException();
+    if (this->sign_grade > 150 || this->execute_grade > 150)
+        throw GradeTooLowException();
+}
+
 const char *AForm::GradeTooHighException::what() const throw() {
     return "F-Error: Grade Too High";
 }
@@ -58,8 +66,8 @@ const char *AForm::GradeTooLowException::what() const throw() {
 
 std::ostream &operator<<(std::ostream &out, const AForm &AForm) {
     out << "AForm: " << AForm.getName() 
-        << ", Signed: " << (AForm.isSigned() ? "Yes" : "No")
-        << ", Sign Grade: " << AForm.getSignGrade()
-        << ", Execute Grade: " << AForm.getExecuteGrade();
+        << ", sign_graded: " << (AForm.isSigned() ? "Yes" : "No")
+        << ", sign_grade Grade: " << AForm.getSignGrade()
+        << ", execute_grade Grade: " << AForm.getExecuteGrade();
     return out;
 }

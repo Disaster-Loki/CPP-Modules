@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
-#include <fstream>
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target)
     : AForm("ShrubberyCreationForm", 145, 137), target(target)
@@ -22,6 +21,23 @@ ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target)
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {
     std::cout << "ShrubberyCreationForm destructor called" << std::endl;
+}
+
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &copy)
+: AForm(copy)
+{
+    *this = copy;
+    std::cout << "ShrubberyCreationForm copy constructor called" << std::endl;
+}
+
+ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &copy)
+{
+    if (this != &copy)
+    {
+        this->target = copy.target;
+        std::cout << "ShrubberyCreationForm copy assignment operator called" << std::endl;
+    }
+    return (*this);
 }
 
 void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
